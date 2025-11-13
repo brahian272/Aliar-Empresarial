@@ -1,0 +1,91 @@
+/* ===========================
+   Aliar Empresarial · Brand (Light / Dark)
+   =========================== */
+
+/* Paleta base (ajusta estas dos a tu logo si quieres) */
+:root{
+ --brand-primary: #0B5ED7;  /* principal del logo */
+  --brand-accent:  #71C2FF;   /* acento fresco */
+}
+
+/* ===== Tokens comunes ===== */
+:root{
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+  --font-display: "Outfit", var(--font-sans);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --gap-1: .5rem;
+  --gap-2: 1rem;
+  --gap-3: 1.5rem;
+  --gap-4: 2rem;
+  --gap-5: 3rem;
+
+  --shadow-1: 0 2px 10px rgba(20, 30, 55, .06);
+  --shadow-2: 0 8px 28px rgba(20, 30, 55, .10);
+  --shadow-3: 0 14px 42px rgba(16, 100, 77, .18);
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --fast: 180ms var(--ease);
+  --slow: 380ms var(--ease);
+
+  /* Derivados del primario */
+  --brand-primary-600: color-mix(in oklab, var(--brand-primary) 92%, black);
+  --brand-primary-700: color-mix(in oklab, var(--brand-primary) 85%, black);
+
+  /* Gradientes */
+  --grad-primary: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-600) 35%, var(--brand-primary-700) 100%);
+  --grad-soft:    linear-gradient(180deg, #b9c9cc 0%, #7ba6a6 100%);
+}
+
+/* -------- LIGHT THEME (más claro) -------- */
+:root,
+:root[data-theme="light"]{
+  color-scheme: light;
+
+  /* Fondo aclarado */
+  --brand-bg:    #2c3947;   /* antes #f7f9fb → más luminoso */
+  --brand-white: #ffffff;
+
+  --brand-ink:   #1b2330;
+  --brand-ink-2: #2b3445;
+  --brand-muted: #6b7280;
+  --brand-line:  #e6eaef;
+
+  /* Superficies */
+  --surface-1: #e8f3f5;
+  --surface-2: #516c76;     /* leve tinte verdoso suave */
+}
+
+/* -------- DARK THEME por preferencia del sistema -------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    /* Oscuro tenue (no negro) */
+    --brand-bg:    #1b222b;  /* antes #0e141b */
+    --brand-white: #222a33;  /* antes #0f1821 */
+
+    --brand-ink:   #213d6b;
+    --brand-ink-2: #1b2c44;
+    --brand-muted: #9aa8bc;
+    --brand-line:  #1f2a36;
+
+    --surface-1: #222a33;
+    --surface-2: color-mix(in oklab, var(--brand-primary) 10%, #222a33);
+  }
+}
+
+/* -------- Forzar tema oscuro con data-theme="dark" -------- */
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --brand-bg:    #1b222b;
+  --brand-white: #222a33;
+
+  --brand-ink:   #21385d;
+  --brand-ink-2: #143057;
+  --brand-muted: #9aa8bc;
+  --brand-line:  #1f2a36;
+
+  --surface-1: #222a33;
+  --surface-2: color-mix(in oklab, var(--brand-primary) 10%, #222a33);
+}
